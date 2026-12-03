@@ -11,12 +11,8 @@ RewriteBase /
 #   Offres closes → /
 #     /222, /333, /444, /888
 #     /halloween, /halloween-maa (Offres Halloween 888, terminées le 01.11.2026)
-#
-#   /blackfriday/ → accessible en direct uniquement (Offre Black Friday 888,
-#                   prévente puis Black Friday du 25 au 29.11.2026), pas de
-#                   redirection depuis /. La page masque elle-même ses boutons
-#                   d'achat après la fin de l'offre.
+#     /blackfriday, /blackfriday-maa (Offres Black Friday 888, terminées le 01.12.2026)
 # ──────────────────────────────────────────────────────────────
 
-RewriteRule ^(222|333|444|888|halloween|halloween-maa)(/.*)?$ / [R=302,L]
+RewriteRule ^(222|333|444|888|halloween|halloween-maa|blackfriday|blackfriday-maa)(/.*)?$ / [R=302,L]
 
