@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -111,6 +111,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --accent-soft: rgba(233,211,163,.16);
 }
 :root[data-theme="noel"] .season-badge { color: var(--brand-deep); }
+/* Header : verre presque opaque, le logo gris reste lisible sur la photo sombre du hero */
+:root[data-theme="noel"] .topbar {
+  background: rgba(255,255,255,.9);
+  border-color: rgba(255,255,255,.95);
+  box-shadow: 0 1px 2px rgba(6,15,23,.12), 0 12px 32px -12px rgba(6,15,23,.45);
+}
+:root[data-theme="noel"] .btn-topbar { background: var(--cta); color: #fff; border-color: var(--cta); }
+:root[data-theme="noel"] .btn-topbar:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
 :root[data-theme="noel"] ::selection { background: var(--brand-200); color: var(--brand-ink); }
 :root[data-theme="noel"] .plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
 :root[data-theme="blackfriday"] {
