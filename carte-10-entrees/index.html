@@ -653,7 +653,7 @@ h1, h2, h3, h4 {
 }
 
 /* Comment ça marche : 3 étapes reliées par une ligne */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; isolation: isolate; }
 .steps::before { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: var(--brand-100); z-index: -1; }
 .step-num {
   width: 46px; height: 46px; border-radius: 50%;
