@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -121,7 +121,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 :root[data-theme="noel"] .btn-topbar:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
 /* Hero desktop : photo en miroir et agrandie, le visage passe à droite du titre */
 @media (min-width: 901px) {
-  :root[data-theme="noel"].has-hero-img .hero-bg { transform: scaleX(-1); background-size: 118% auto; background-position: 100% 100%; }
+  /* Photo jusqu'en haut du hero, sans fondu sombre : le header opaque reste lisible par-dessus */
+  :root[data-theme="noel"].has-hero-img .hero-bg {
+    top: 0; -webkit-mask-image: none; mask-image: none;
+    transform: scaleX(-1); background-size: 118% auto; background-position: 100% 100%;
+  }
   :root[data-theme="noel"].has-hero-img .hero::before {
     background:
       linear-gradient(to right, rgba(8,18,30,.86) 0%, rgba(8,18,30,.7) 30%, rgba(8,18,30,.25) 52%, transparent 68%),
