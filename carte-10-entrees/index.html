@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=17"></script>
+<script src="config.js?v=18"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -659,7 +659,8 @@ h1, h2, h3, h4 {
   background: radial-gradient(120% 140% at 100% 0%, #2d6690 0%, var(--brand) 38%, var(--brand-deep) 100%);
   box-shadow: 0 2px 4px rgba(6,15,23,.18), 0 24px 48px -16px rgba(6,15,23,.55);
 }
-.gift-arcs { position: absolute; right: -18%; top: -32%; width: 78%; z-index: -1; fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1.5; }
+/* Symbole Harmony en filigrane (silhouette blanche du logo) */
+.gift-mark { position: absolute; right: -14%; top: -22%; width: 68%; z-index: -1; opacity: .13; pointer-events: none; }
 .gift-kicker { font-size: max(9px, 3.1cqw); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .gift-num { display: flex; align-items: baseline; gap: 2.4cqw; }
 .gift-num b { font-family: var(--font-display); font-weight: 700; font-size: 27cqw; line-height: .8; letter-spacing: -0.04em; }
@@ -1173,7 +1174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function giftCard(extra) {
     var G = C.carteCadeau;
     return '<div class="gift' + (extra ? ' ' + extra : '') + '">' +
-      '<svg class="gift-arcs" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="98"/></svg>' +
+      '<img class="gift-mark" src="images/symbole-blanc.png" alt="" aria-hidden="true">' +
       '<span class="gift-kicker">' + txt(G.surtitre) + '</span>' +
       '<span class="gift-num"><b>10</b><span>' + txt(G.unite) + '</span></span>' +
       '<span class="gift-sub">' + txt(G.sousTitre) + '</span>' +
