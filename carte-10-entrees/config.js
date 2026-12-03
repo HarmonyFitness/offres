@@ -68,7 +68,7 @@ window.OFFRE = {
         alt: 'Cours collectif dans un club Harmony',
         cta: 'Je la prends pour moi', pour: 'moi' },
       { titre: 'Pour offrir',
-        texte: 'Un cadeau bien-être à glisser sous le sapin. Indiquez que c\'est un cadeau au moment de la commande, et la carte sera préparée au nom de la personne.',
+        texte: 'Un cadeau bien-être à glisser sous le sapin. Indiquez que c\'est un cadeau au moment de la commande, et vous recevez par e-mail un PDF à imprimer, sur lequel vous inscrivez le nom de la personne.',
         note: 'PDF à imprimer envoyé par e-mail',
         cta: 'J\'offre la carte', pour: 'cadeau' }
     ]
@@ -202,7 +202,7 @@ window.OFFRE = {
     { q: 'Jusqu\'à quand puis-je acheter la carte ?',
       r: 'Jusqu\'au jeudi 31 décembre 2026 à 23h59, en ligne ou à l\'accueil de nos clubs.' },
     { q: 'Comment offrir la carte ?',
-      r: 'Au moment de la commande, indiquez que c\'est un cadeau et renseignez le prénom, le nom et le téléphone de la personne. Vous recevez par e-mail un PDF à imprimer et à offrir.' },
+      r: 'Au moment de la commande, indiquez que c\'est un cadeau et renseignez le prénom, le nom et le téléphone de la personne. Vous recevez par e-mail un PDF à imprimer : il ne reste qu\'à y inscrire son nom et à l\'offrir.' },
     { q: 'Comment récupérer la carte ?',
       r: 'Vous choisissez un club de retrait lors de la commande. La personne qui utilise la carte s\'y présente avec l\'e-mail de confirmation ou le PDF pour l\'activer et recevoir sa carte de membre.' },
     { q: 'Quand activer la carte, et combien de temps est-elle valable ?',
