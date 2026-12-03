@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -648,16 +648,34 @@ h1, h2, h3, h4 {
 }
 @media (prefers-reduced-motion: reduce) { .gift-hero { animation: none; transition: none; } .hero-card:hover .gift-hero { transform: rotate(-5deg); } }
 
-/* Pour vous ou pour offrir : deux colonnes séparées par un filet */
-.pourqui { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
-.pq { padding: 28px 40px 8px 0; }
-.pq + .pq { padding-left: 40px; border-left: 1px solid var(--line); }
-.pq h3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em; text-transform: uppercase; }
-.pq p { margin: 12px 0 0; font-size: 17.5px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+/* Pour vous ou pour offrir : deux panneaux, une photo de club et la carte cadeau */
+.pourqui { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pq {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 460px; border-radius: 24px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  color: #fff; background: var(--brand-deep);
+}
+.pq-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.pq-vous::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,18,30,.92) 0%, rgba(8,18,30,.55) 42%, rgba(8,18,30,0) 72%); }
+.pq-offrir { background: radial-gradient(90% 80% at 85% 10%, #2d6690 0%, var(--brand) 40%, var(--brand-deep) 100%); }
+.pq-card { position: absolute; top: 40px; right: -36px; width: 62%; container-type: inline-size; transform: rotate(8deg); }
+.pq-card .gift { box-shadow: 0 2px 4px rgba(6,15,23,.25), 0 30px 60px -20px rgba(0,0,0,.6); }
+.pq-text { padding: 36px 40px 40px; }
+.pq h2 { color: #fff; font-size: clamp(30px, 3vw, 44px); letter-spacing: -0.03em; line-height: 1; }
+.pq p { margin: 14px 0 0; font-size: 17.5px; line-height: 1.55; color: rgba(255,255,255,.86); max-width: 42ch; }
+.pq-note {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+  padding: 7px 14px; border-radius: 999px;
+  font-size: 14.5px; font-weight: 600;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: #fff;
+}
+.pq-note::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 @media (max-width: 760px) {
-  .pourqui { grid-template-columns: 1fr; }
-  .pq { padding: 24px 0 4px; }
-  .pq + .pq { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
+  .pourqui { grid-template-columns: 1fr; gap: 14px; }
+  .pq { min-height: 400px; border-radius: 18px; }
+  .pq-card { top: 28px; right: -24px; width: 64%; }
+  .pq-text { padding: 24px 22px 26px; }
 }
 
 /* Comment ça marche : 3 étapes reliées par une ligne */
@@ -950,10 +968,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
   <!-- ============ POUR VOUS OU POUR OFFRIR ============ -->
-  <section class="section shell" aria-labelledby="t-pourqui">
-    <div class="section-head">
-      <h2 class="section-title" id="t-pourqui" data-t="pourQui.titre"></h2>
-    </div>
+  <section class="section shell" aria-label="Pour vous ou pour offrir">
     <div class="pourqui" id="pourqui"></div>
   </section>
 
@@ -1138,7 +1153,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   /* ---------- Pour vous ou pour offrir ---------- */
   el('pourqui').innerHTML = C.pourQui.items.map(function (it) {
-    return '<div class="pq"><h3>' + txt(it.titre) + '</h3><p>' + txt(it.texte) + '</p></div>';
+    var visuel = it.image
+      ? '<img class="pq-photo" src="' + esc(it.image) + '" alt="' + esc(it.alt || '') + '" loading="lazy" decoding="async">'
+      : '<div class="pq-card" aria-hidden="true">' + giftCard() + '</div>';
+    return '<article class="pq' + (it.image ? ' pq-vous' : ' pq-offrir') + '">' + visuel +
+      '<div class="pq-text"><h2>' + txt(it.titre) + '</h2><p>' + txt(it.texte) + '</p>' +
+      (it.note ? '<span class="pq-note">' + txt(it.note) + '</span>' : '') + '</div></article>';
   }).join('');
 
   /* ---------- Comment ça marche ---------- */

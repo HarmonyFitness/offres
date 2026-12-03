@@ -61,12 +61,14 @@ window.OFFRE = {
   },
 
   pourQui: {
-    titre: 'Pour vous ou pour offrir',
     items: [
       { titre: 'Pour vous',
-        texte: 'Venez quand vous voulez, sans abonnement. 10 séances à utiliser à votre rythme, dans le club qui vous arrange ce jour-là.' },
+        texte: 'Venez quand vous voulez, sans abonnement. 10 séances à votre rythme, dans le club qui vous arrange ce jour-là.',
+        image: 'images/pourvous.jpg',
+        alt: 'Cours collectif dans un club Harmony' },
       { titre: 'Pour offrir',
-        texte: 'Un cadeau bien-être à glisser sous le sapin. Indiquez que c\'est un cadeau au moment de la commande : vous recevez par e-mail un PDF à imprimer et à offrir.' }
+        texte: 'Un cadeau bien-être à glisser sous le sapin. Indiquez que c\'est un cadeau au moment de la commande, et la carte sera préparée au nom de la personne.',
+        note: 'PDF à imprimer envoyé par e-mail' }
     ]
   },
 
