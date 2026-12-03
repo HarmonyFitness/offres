@@ -612,6 +612,86 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
+   CARTE CADEAU · visuel, pour qui, étapes, bloc d'achat
+   ========================================================= */
+.gift {
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 1.586; width: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: 22px;
+  color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, #2d6690 0%, var(--brand) 38%, var(--brand-deep) 100%);
+  box-shadow: 0 2px 4px rgba(6,15,23,.18), 0 24px 48px -16px rgba(6,15,23,.55);
+}
+.gift-arcs { position: absolute; right: -18%; top: -32%; width: 78%; z-index: -1; fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1.5; }
+.gift-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.gift-num { display: flex; align-items: baseline; gap: 10px; }
+.gift-num b { font-family: var(--font-display); font-weight: 700; font-size: clamp(72px, 7.5vw, 110px); line-height: .82; letter-spacing: -0.04em; }
+.gift-num span { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 28px); text-transform: uppercase; letter-spacing: -0.01em; }
+.gift-sub { font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,.78); }
+.gift-to { display: flex; align-items: flex-end; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.gift-to i { flex: 1; height: 1px; margin-bottom: 4px; background: rgba(255,255,255,.4); }
+
+/* Hero : la carte posée à droite, légèrement inclinée */
+.hero-card { position: absolute; right: 64px; bottom: 84px; width: 380px; }
+.gift-hero { transform: rotate(-5deg); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.hero-card:hover .gift-hero { transform: rotate(-2deg) translateY(-4px); }
+@media (max-width: 1100px) { .hero-card { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gift-hero, .hero-card:hover .gift-hero { transition: none; } }
+
+/* Pour vous ou pour offrir : deux colonnes séparées par un filet */
+.pourqui { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
+.pq { padding: 28px 40px 8px 0; }
+.pq + .pq { padding-left: 40px; border-left: 1px solid var(--line); }
+.pq h3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em; text-transform: uppercase; }
+.pq p { margin: 12px 0 0; font-size: 17.5px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+@media (max-width: 760px) {
+  .pourqui { grid-template-columns: 1fr; }
+  .pq { padding: 24px 0 4px; }
+  .pq + .pq { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
+}
+
+/* Comment ça marche : 3 étapes reliées par une ligne */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+.steps::before { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: var(--brand-100); z-index: -1; }
+.step-num {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--brand); color: #fff;
+  font-family: var(--font-display); font-weight: 700; font-size: 20px;
+  box-shadow: 0 0 0 6px var(--canvas);
+}
+.step h3 { margin-top: 20px; font-size: 21px; letter-spacing: -0.01em; }
+.step p { margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: var(--ink-3); max-width: 34ch; }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 28px; }
+  .steps::before { top: 22px; bottom: 22px; left: 22px; right: auto; width: 2px; height: auto; }
+  .step { display: grid; grid-template-columns: 46px 1fr; column-gap: 18px; }
+  .step h3 { margin-top: 10px; }
+  .step p { grid-column: 2; }
+}
+
+/* Bloc d'achat */
+.offer {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center;
+  padding: 48px; border-radius: 28px;
+  background: var(--soft); border: 1px solid var(--brand-100);
+}
+.offer-visual { max-width: 460px; justify-self: center; width: 100%; }
+.offer-body .section-title { margin-bottom: 8px; }
+.offer-list { list-style: none; margin: 20px 0 0; padding: 0; }
+.offer-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 17px; color: var(--ink-2); border-top: 1px solid rgba(10,24,32,.07); }
+.offer-list li:first-child { border-top: 0; }
+.offer-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-top: 26px; }
+.offer-price .amount { font-family: var(--font-display); font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: var(--brand-ink); }
+.offer-price .was { font-size: 17px; font-weight: 600; color: var(--ink-3); }
+@media (max-width: 900px) {
+  .offer { grid-template-columns: 1fr; gap: 32px; padding: 28px 20px; border-radius: 20px; }
+  .offer-price .amount { font-size: 50px; }
+}
+
+/* =========================================================
    DANS LES CLUBS · photos puis aperçu des cours
    ========================================================= */
 .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -849,24 +929,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero" id="hero">
   <div class="hero-bg" role="img" aria-label=""></div>
   <div class="hero-inner">
-    <span class="eyebrow"><span class="season-badge" data-t="hero.badgeSaison"></span><span data-t="hero.surtitre"></span></span>
-    <h1><span class="h1-l1" data-t="hero.titre"></span><span class="h1-price" data-t="hero.prix"></span></h1>
+        <h1><span class="h1-l1" data-t="hero.titre"></span><span class="h1-price" data-t="hero.prix"></span></h1>
     <p class="hero-sub" data-t="hero.sousTitre"></p>
     <a class="hero-cta hide-termine" href="#formules" data-t="hero.cta"></a>
     <div class="ended-box only-termine" data-ended></div>
   </div>
-  <nav class="hero-recap hide-termine" id="hero-recap" aria-label="L'offre en bref"></nav>
+  <div class="hero-card" id="hero-card" aria-hidden="true"></div>
 </section>
 </div>
 
 <main>
-  <!-- ============ FORMULES ============ -->
-  <section class="section shell" aria-labelledby="t-formules">
+  <!-- ============ POUR VOUS OU POUR OFFRIR ============ -->
+  <section class="section shell" aria-labelledby="t-pourqui">
     <div class="section-head">
-      <h2 class="section-title" id="t-formules" data-t="formulesSection.titre"></h2>
-      <p class="section-sub" data-t="formulesSection.sousTitre"></p>
+      <h2 class="section-title" id="t-pourqui" data-t="pourQui.titre"></h2>
     </div>
-    <div class="plans" id="formules"></div>
+    <div class="pourqui" id="pourqui"></div>
+  </section>
+
+  <!-- ============ COMMENT ÇA MARCHE ============ -->
+  <section class="section shell" aria-labelledby="t-etapes">
+    <div class="section-head">
+      <h2 class="section-title" id="t-etapes" data-t="etapes.titre"></h2>
+    </div>
+    <ol class="steps" id="etapes"></ol>
+  </section>
+
+  <!-- ============ LA CARTE · ACHAT ============ -->
+  <section class="section shell" aria-labelledby="t-formules">
+    <div class="offer" id="formules"></div>
   </section>
 
   <!-- ============ DANS LES CLUBS ============ -->
@@ -906,7 +997,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="shell">
       <div class="closing-inner">
         <div class="hide-termine">
-          <span class="season-badge closing-badge" data-t="hero.badgeSaison"></span>
           <h2 data-t="final.titre"></h2>
           <p class="closing-lead only-avant" data-t="final.texteAvantPublic"></p>
           <p class="closing-lead only-public" data-t="final.textePublic"></p>
@@ -1015,13 +1105,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     bg.style.backgroundImage = 'url("' + C.visuels.hero.replace(/"/g, '%22') + '")';
     bg.setAttribute('aria-label', C.visuels.heroAlt || C.nom);
   }
-  // Encart récap (desktop) : mène aux cartes, l'achat se fait après la présentation des formules
-  el('hero-recap').innerHTML = '<span class="recap-title">' + txt(C.hero.recapTitre) + '</span>' +
-    C.formules.map(function (f) {
-      return '<a class="recap-row" href="#formule-' + esc(f.id) + '">' +
-        '<span class="recap-name">' + txt(f.titre) + '</span>' +
-        '<span class="recap-val">' + txt(f.resume) + '</span></a>';
-    }).join('');
+  // Carte cadeau dessinée (hero desktop + bloc d'achat), reprend le PDF cadeau
+  function giftCard(extra) {
+    var G = C.carteCadeau;
+    return '<div class="gift' + (extra ? ' ' + extra : '') + '">' +
+      '<svg class="gift-arcs" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="98"/></svg>' +
+      '<span class="gift-kicker">' + txt(G.surtitre) + '</span>' +
+      '<span class="gift-num"><b>10</b><span>' + txt(G.unite) + '</span></span>' +
+      '<span class="gift-sub">' + txt(G.sousTitre) + '</span>' +
+      '<span class="gift-to">' + txt(G.offertA) + '<i></i></span>' +
+    '</div>';
+  }
+  el('hero-card').innerHTML = giftCard('gift-hero');
 
   /* ---------- Bloc final : photo ---------- */
   if (C.visuels.final) {
@@ -1031,51 +1126,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     fp.setAttribute('aria-label', C.visuels.finalAlt || '');
   }
 
-  /* ---------- Cartes formules ---------- */
-  function ligneVal(v) {
-    if (v === true)  return { on: true,  val: 'Inclus' };
-    if (v === false || v == null) return { on: false, val: 'Non inclus' };
-    return { on: true, val: v };
-  }
-  el('formules').innerHTML = C.formules.map(function (f) {
-    var pop = byCanton(clubsFor(f.categories)).map(function (g) {
-      return '<div class="pop-canton"><h4>Canton de ' + esc(g.canton) + '</h4><ul>' +
-        g.clubs.map(function (c) { return '<li>' + txt(c.nom) + '</li>'; }).join('') + '</ul></div>';
-    }).join('');
-    // Lignes qui distinguent les formules : mises en avant ; « Premium » sur celles que l'Essential n'a pas
-    var lignes = C.lignes.map(function (l) {
-      var r = ligneVal(f.inclus[l.cle]);
-      var vals = C.formules.map(function (x) { return String(x.inclus[l.cle]); });
-      var diff = vals.some(function (v) { return v !== vals[0]; });
-      var exclusive = r.on && C.formules.some(function (x) { return !ligneVal(x.inclus[l.cle]).on; });
-      return '<li class="feat' + (r.on ? '' : ' off') + (diff && r.on ? ' diff' : '') + '">' +
-        '<span class="feat-icon">' + (r.on ? ICO.check : ICO.dash) + '</span>' +
-        '<span class="feat-label">' + txt(l.label) + (exclusive ? tag(true, C.tagDiff) : '') + '</span>' +
-        '<span class="feat-val">' + txt(r.val) + '</span></li>';
-    }).join('');
-    var popId = 'clubs-pop-' + f.id;
-    return '<article class="plan' + (f.badge ? ' featured' : '') + '" id="formule-' + esc(f.id) + '">' +
-      '<div class="plan-top"><h3 class="plan-name">' + txt(f.titre) + '</h3>' +
-        (f.badge ? '<span class="tag premium plan-badge">' + txt(f.badge) + '</span>' : '') + '</div>' +
-      '<p class="plan-tagline">' + txt(f.accroche) + '</p>' +
-      '<div class="plan-facts">' +
-        '<div class="fact"><span class="fact-label">Durée</span>' +
-          '<span class="fact-val">' + esc(f.duree).replace(/^(\d+)\s*(.*)$/, '$1<small>$2</small>') + '</span></div>' +
-        '<div class="fact fact-clubs"><span class="fact-label">Accès' +
-          '<button type="button" class="info-btn" aria-expanded="false" aria-controls="' + popId + '" aria-label="Voir la liste des clubs">i</button></span>' +
-          '<span class="fact-val">' + clubsFor(f.categories).length + '<small>clubs</small></span>' +
-          '<div class="clubs-pop" id="' + popId + '" role="tooltip">' + pop + '</div></div>' +
-      '</div>' +
-      '<ul class="features-list">' + lignes + '</ul>' +
-      '<div class="plan-price-block">' +
-        '<div class="plan-price"><span class="amount">' + txt(f.prix) + '</span><span class="per">pour ' + txt(f.pourPrix || f.duree) + '</span></div>' +
-        '<div class="price-meta">' + txt(f.sousPrix) + '</div>' +
+  /* ---------- Pour vous ou pour offrir ---------- */
+  el('pourqui').innerHTML = C.pourQui.items.map(function (it) {
+    return '<div class="pq"><h3>' + txt(it.titre) + '</h3><p>' + txt(it.texte) + '</p></div>';
+  }).join('');
+
+  /* ---------- Comment ça marche ---------- */
+  el('etapes').innerHTML = C.etapes.items.map(function (it, i) {
+    return '<li class="step"><span class="step-num" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<h3>' + txt(it.titre) + '</h3><p>' + txt(it.texte) + '</p></li>';
+  }).join('');
+
+  /* ---------- Bloc d'achat : la carte, ce qu'elle contient, le prix ---------- */
+  (function () {
+    var f = C.formules[0], O = C.offreSection;
+    el('formules').innerHTML =
+      '<div class="offer-visual">' + giftCard() + '</div>' +
+      '<div class="offer-body">' +
+        '<h2 class="section-title" id="t-formules">' + txt(O.titre) + '</h2>' +
+        '<ul class="offer-list">' + O.inclus.map(function (l) {
+          return '<li><span class="feat-icon">' + ICO.check + '</span><span>' + txt(l) + '</span></li>';
+        }).join('') + '</ul>' +
+        '<div class="offer-price">' +
+          '<span class="amount">' + txt(f.prix) + '</span>' +
+          '<span class="was">' + txt(O.valeur) + '</span>' +
+        '</div>' +
         buyCta(f, 'carte') +
         '<p class="plan-reassure hide-termine">' + txt(C.reassurance) + '</p>' +
         '<div class="plan-ended only-termine">' + txt(C.termine.titre) + '</div>' +
-      '</div>' +
-    '</article>';
-  }).join('');
+      '</div>';
+  })();
 
   /* ---------- Dans les clubs : photos ---------- */
   el('photos').innerHTML = C.dansLesClubs.photos.map(function (p) {
@@ -1097,10 +1177,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           '<li class="cours-chip more">' + txt(K.plusLabel) + '…</li></ul></div>';
       }).join('') +
       '<p class="cours-note">' + txt(K.note) + '</p>' +
-      '<div class="sgt-box"><div class="sgt-head"><h4>' + txt(K.sgt.titre) + '</h4><span class="sgt-badge">' + txt(K.sgt.badge) + '</span></div>' +
+      (!K.sgt ? '' : '<div class="sgt-box"><div class="sgt-head"><h4>' + txt(K.sgt.titre) + '</h4><span class="sgt-badge">' + txt(K.sgt.badge) + '</span></div>' +
         '<div class="sgt-body"><p>' + txt(K.sgt.texte) + '</p><ul class="cours-list">' +
           K.sgt.cours.map(function (n) { return '<li class="sgt-chip">' + txt(n) + '</li>'; }).join('') +
-        '</ul></div></div>';
+        '</ul></div></div>');
   })();
 
   /* ---------- Clubs : liste numérotée + carte ---------- */

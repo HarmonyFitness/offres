@@ -44,20 +44,54 @@ window.OFFRE = {
   bandeau: { titre: 'Offre de Noël', texte: 'Fin de l\'offre dans' },
 
   hero: {
-    badgeSaison: 'Offre de Noël',
-    surtitre: 'Carte 10 entrées tous clubs',
-    titre: 'Pour vous ou pour offrir :',
+    titre: 'Carte 10 entrées, pour vous ou pour offrir',
     prix: 'CHF 199.–',
     sousTitre: '10 entrées dans les 9 clubs Harmony des cantons de Genève et de Vaud, à utiliser en 3 mois. Valeur CHF 325.–.',
-    cta: 'Je commande ma carte',
-    recapTitre: 'En bref'
+    cta: 'Je commande la carte'
   },
 
-  topbarCta: 'Je commande ma carte',
+  topbarCta: 'Je commande la carte',
 
-  formulesSection: {
-    titre: 'Votre carte 10 entrées',
-    sousTitre: 'Tout ce qui est compris, ligne par ligne.'
+  /* Visuel de la carte (hero + bloc d'achat), repris du PDF cadeau */
+  carteCadeau: {
+    surtitre: 'Carte cadeau Harmony',
+    unite: 'entrées',
+    sousTitre: 'Tous clubs · Fitness & wellness',
+    offertA: 'Offert à'
+  },
+
+  pourQui: {
+    titre: 'Pour vous ou pour offrir',
+    items: [
+      { titre: 'Pour vous',
+        texte: 'Venez quand vous voulez, sans abonnement. 10 séances à utiliser à votre rythme, dans le club qui vous arrange ce jour-là.' },
+      { titre: 'Pour offrir',
+        texte: 'Un cadeau bien-être à glisser sous le sapin. Indiquez que c\'est un cadeau au moment de la commande : vous recevez par e-mail un PDF à imprimer et à offrir.' }
+    ]
+  },
+
+  etapes: {
+    titre: 'Comment ça marche',
+    items: [
+      { titre: 'Commandez en ligne',
+        texte: 'Choisissez le club de retrait et payez en une fois, par carte ou TWINT.' },
+      { titre: 'Recevez la confirmation',
+        texte: 'Un e-mail confirme la commande. Pour un cadeau, il contient le PDF à imprimer.' },
+      { titre: 'Activez la carte en club',
+        texte: 'Présentez l\'e-mail ou le PDF à l\'accueil, au plus tard le 15 janvier 2027. La carte est ensuite valable 3 mois.' }
+    ]
+  },
+
+  offreSection: {
+    titre: 'La carte 10 entrées',
+    inclus: [
+      '10 entrées, valables 3 mois après activation',
+      'Les 9 clubs Harmony, à Genève et dans le canton de Vaud',
+      'Plateau fitness, espaces wellness et cours collectifs',
+      'Espaces aquatiques dans les clubs Premium',
+      'À activer au plus tard le 15 janvier 2027'
+    ],
+    valeur: 'au lieu d\'une valeur de CHF 325.–'
   },
 
   reassurance: 'Paiement sécurisé en une fois, par carte ou TWINT.',
@@ -88,15 +122,6 @@ window.OFFRE = {
     ]
   },
 
-  lignes: [
-    { cle: 'entrees',   label: 'Entrées' },
-    { cle: 'fitness',   label: 'Plateau fitness' },
-    { cle: 'wellness',  label: 'Espaces wellness' },
-    { cle: 'cours',     label: 'Cours collectifs' },
-    { cle: 'aqua',      label: 'Espaces aquatiques (clubs Premium)' },
-    { cle: 'activation', label: 'À activer au plus tard le' }
-  ],
-
   formules: [
     {
       id: 'carte',
@@ -114,7 +139,7 @@ window.OFFRE = {
         entrees: '10', fitness: true, wellness: true, cours: true, aqua: true,
         activation: '15.01.2027'
       },
-      cta: 'Je commande ma carte'
+      cta: 'Je commande la carte'
     }
   ],
 
@@ -153,13 +178,7 @@ window.OFFRE = {
       { objectif: 'Se détendre', cours: [
         { nom: 'Yoga' }, { nom: 'Cours Zen' }, { nom: 'Sophrologie Stretching' }, { nom: 'Air Yoga', premium: true } ] }
     ],
-    note: 'Ce n\'est qu\'un aperçu : tous les cours et leurs horaires sont dans le planning de chaque club.',
-    sgt: {
-      titre: 'Small Group Training',
-      badge: 'En supplément, non inclus',
-      texte: 'En petit groupe avec un coach, sur réservation. Ces séances se paient en plus de la carte.',
-      cours: [ 'Cross Training', 'HIIT Boxing', 'TRX Pilates', 'Flow' ]
-    }
+    note: 'Ce n\'est qu\'un aperçu : tous les cours et leurs horaires sont dans le planning de chaque club.'
   },
 
   clubsSection: {
@@ -190,7 +209,7 @@ window.OFFRE = {
     titre: 'Offrez du bien-être pour Noël',
     texteAvantPublic: 'La carte 10 entrées à CHF 199.– est en vente jusqu\'au 31 décembre.',
     textePublic: 'La carte 10 entrées à CHF 199.– est en vente jusqu\'au 31 décembre.',
-    cta: 'Je commande ma carte'
+    cta: 'Je commande la carte'
   },
 
   termine: {
