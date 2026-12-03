@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=19"></script>
+<script src="config.js?v=20"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -144,6 +144,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .pq-text .pq-cta:hover { background: var(--brand-50); transform: translateY(-1px); }
 .pq-note + .pq-cta { margin-left: 12px; }
 @media (max-width: 600px) { .pq-text .pq-cta { display: flex; width: 100%; } .pq-note + .pq-cta { margin-left: 0; } }
+/* Tablette et mobile : la photo démarre tout en haut, sans voile ni fondu au-dessus */
+@media (max-width: 900px) {
+  :root[data-theme="noel"].has-hero-img .hero::before {
+    background: linear-gradient(to bottom, transparent 0%, transparent 35%, rgba(8,18,30,.75) 60%, rgba(8,18,30,.94) 100%);
+  }
+}
+@media (max-width: 760px) {
+  :root[data-theme="noel"].has-hero-img .hero-bg {
+    top: 0; height: calc(64px + var(--banner-h) + 300px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%);
+  }
+}
 :root[data-theme="noel"] .closing h2, :root[data-theme="noel"] .hero h1 .h1-l1 { text-wrap: balance; }
 :root[data-theme="noel"] ::selection { background: var(--brand-200); color: var(--brand-ink); }
 :root[data-theme="noel"] .plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
