@@ -80,7 +80,7 @@ window.OFFRE = {
       { quand: 'Aujourd\'hui',
         titre: 'Vous commandez en ligne',
         texte: 'Choisissez le club de retrait et payez en une fois, par carte ou TWINT.' },
-      { quand: 'Dans la foulée',
+      { quand: 'Tout de suite',
         titre: 'Vous recevez la confirmation',
         texte: 'Par e-mail. Pour un cadeau, elle contient le PDF à imprimer et à glisser sous le sapin.' },
       { quand: 'Jusqu\'au 15 janvier 2027',
