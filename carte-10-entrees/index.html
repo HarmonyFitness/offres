@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=13"></script>
+<script src="config.js?v=14"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -144,6 +144,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .pq-text .pq-cta:hover { background: var(--brand-50); transform: translateY(-1px); }
 .pq-note + .pq-cta { margin-left: 12px; }
 @media (max-width: 600px) { .pq-text .pq-cta { display: flex; width: 100%; } .pq-note + .pq-cta { margin-left: 0; } }
+:root[data-theme="noel"] .closing h2, :root[data-theme="noel"] .hero h1 .h1-l1 { text-wrap: balance; }
 :root[data-theme="noel"] ::selection { background: var(--brand-200); color: var(--brand-ink); }
 :root[data-theme="noel"] .plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
 :root[data-theme="blackfriday"] {
@@ -535,7 +536,7 @@ h1, h2, h3, h4 {
    ========================================================= */
 .section { padding-top: 96px; }
 .section-head { margin-bottom: 36px; max-width: 760px; }
-.section-title { font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.028em; line-height: 1.02; }
+.section-title { font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.028em; line-height: 1.02; text-wrap: balance; }
 .section-sub { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: var(--ink-3); max-width: 60ch; }
 @media (max-width: 760px) {
   .section { padding-top: 72px; }
@@ -692,8 +693,20 @@ h1, h2, h3, h4 {
 .pq-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .pq-vous::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,18,30,.92) 0%, rgba(8,18,30,.55) 42%, rgba(8,18,30,0) 72%); }
 .pq-offrir { background: radial-gradient(90% 80% at 85% 10%, #2d6690 0%, var(--brand) 40%, var(--brand-deep) 100%); }
-.pq-card { position: absolute; top: 36px; right: -28px; width: 50%; container-type: inline-size; transform: rotate(8deg); }
-.pq-card .gift { box-shadow: 0 2px 4px rgba(6,15,23,.25), 0 30px 60px -20px rgba(0,0,0,.6); }
+/* Pour offrir : le PDF à imprimer, en feuille A4 posée de biais */
+.pq-sheet { position: absolute; top: -48px; right: 9%; width: 34%; container-type: inline-size; transform: rotate(7deg); }
+.sheet {
+  aspect-ratio: 1 / 1.414; background: #fff; color: var(--brand-ink);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 22cqw 9cqw 9cqw; border-radius: 2cqw;
+  box-shadow: 0 2px 4px rgba(6,15,23,.25), 0 30px 60px -20px rgba(0,0,0,.6);
+}
+.sheet-k { font-size: max(7px, 4.6cqw); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.sheet-t { margin-top: 4cqw; font-family: var(--font-display); font-weight: 700; font-size: 11cqw; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
+.sheet-s { margin-top: 3cqw; font-size: max(7px, 4.6cqw); color: var(--ink-3); }
+.sheet-to { margin-top: 12cqw; align-self: flex-start; font-size: max(7px, 4.2cqw); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.sheet-line { align-self: stretch; margin-top: 7cqw; padding-bottom: 1.5cqw; border-bottom: 1px solid var(--brand-200); text-align: left; font-size: max(7px, 4.2cqw); color: var(--ink-4); }
+.sheet-f { margin-top: auto; font-size: max(6.5px, 3.8cqw); color: var(--ink-3); }
 .pq-text { position: relative; padding: 36px 40px 40px; }
 .pq h2 { color: #fff; font-size: clamp(30px, 3vw, 44px); letter-spacing: -0.03em; line-height: 1; }
 .pq p { margin: 14px 0 0; font-size: 17.5px; line-height: 1.55; color: rgba(255,255,255,.86); max-width: 42ch; }
@@ -707,7 +720,7 @@ h1, h2, h3, h4 {
 @media (max-width: 760px) {
   .pourqui { grid-template-columns: 1fr; gap: 14px; }
   .pq { min-height: 440px; border-radius: 18px; }
-  .pq-card { top: 26px; right: -20px; width: 58%; }
+  .pq-sheet { top: -34px; right: 8%; width: 40%; }
   .pq-text { padding: 24px 22px 26px; }
 }
 
@@ -1180,7 +1193,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   el('pourqui').innerHTML = C.pourQui.items.map(function (it) {
     var visuel = it.image
       ? '<img class="pq-photo" src="' + esc(it.image) + '" alt="' + esc(it.alt || '') + '" loading="lazy" decoding="async">'
-      : '<div class="pq-card" aria-hidden="true">' + giftCard() + '</div>';
+      : '<div class="pq-sheet" aria-hidden="true"><div class="sheet">' +
+          '<span class="sheet-k">' + txt(C.carteCadeau.surtitre) + '</span>' +
+          '<span class="sheet-t">10 entrées<br>tous clubs</span>' +
+          '<span class="sheet-s">Fitness &amp; wellness</span>' +
+          '<span class="sheet-to">' + txt(C.carteCadeau.offertA) + '</span>' +
+          '<span class="sheet-line">Prénom</span><span class="sheet-line">Nom</span>' +
+          '<span class="sheet-f">À activer au plus tard le 15 janvier 2027</span>' +
+        '</div></div>';
     return '<article class="pq' + (it.image ? ' pq-vous' : ' pq-offrir') + '">' + visuel +
       '<div class="pq-text"><h2>' + txt(it.titre) + '</h2><p>' + txt(it.texte) + '</p>' +
       (it.note ? '<span class="pq-note">' + txt(it.note) + '</span>' : '') +
