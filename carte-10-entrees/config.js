@@ -50,7 +50,7 @@ window.OFFRE = {
     cta: 'Je commande la carte'
   },
 
-  topbarCta: 'Je commande la carte',
+  topbarCta: 'Je commande',
 
   /* Visuel de la carte (hero + bloc d'achat), repris du PDF cadeau */
   carteCadeau: {
