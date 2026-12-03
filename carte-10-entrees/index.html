@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -720,7 +720,8 @@ h1, h2, h3, h4 {
 @media (max-width: 760px) {
   .pourqui { grid-template-columns: 1fr; gap: 14px; }
   .pq { min-height: 440px; border-radius: 18px; }
-  .pq-sheet { top: -34px; right: 8%; width: 40%; }
+  .pq-offrir { min-height: 0; }
+  .pq-sheet { position: relative; top: auto; right: auto; width: 46%; margin: 28px auto 4px; }
   .pq-text { padding: 24px 22px 26px; }
 }
 
