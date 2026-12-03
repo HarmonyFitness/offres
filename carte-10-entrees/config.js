@@ -46,7 +46,7 @@ window.OFFRE = {
   hero: {
     titre: 'Carte 10 entrées, pour vous ou pour offrir',
     prix: 'CHF 199.–',
-    sousTitre: '10 entrées dans les 9 clubs Harmony des cantons de Genève et de Vaud, à utiliser en 3 mois. Valeur CHF 325.–.',
+    sousTitre: '10 entrées dans les 9 clubs Harmony des cantons de Genève et de Vaud, à utiliser en 3 mois. Une valeur de CHF 325.–',
     cta: 'Je commande la carte'
   },
 
@@ -91,7 +91,7 @@ window.OFFRE = {
       'Espaces aquatiques dans les clubs Premium',
       'À activer au plus tard le 15 janvier 2027'
     ],
-    valeur: 'au lieu d\'une valeur de CHF 325.–'
+    valeur: 'Valeur CHF 325.–'
   },
 
   reassurance: 'Paiement sécurisé en une fois, par carte ou TWINT.',

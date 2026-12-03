@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -111,6 +111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --accent-soft: rgba(233,211,163,.16);
 }
 :root[data-theme="noel"] .season-badge { color: var(--brand-deep); }
+:root[data-theme="noel"] ::selection { background: var(--brand-200); color: var(--brand-ink); }
 :root[data-theme="noel"] .plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
 :root[data-theme="blackfriday"] {
   /* Couleurs de l'annonce Black Friday : noir + jaune */
@@ -615,30 +616,37 @@ h1, h2, h3, h4 {
    CARTE CADEAU · visuel, pour qui, étapes, bloc d'achat
    ========================================================= */
 .gift {
+  container-type: inline-size;
   position: relative; overflow: hidden; isolation: isolate;
   aspect-ratio: 1.586; width: 100%;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: clamp(20px, 2.4vw, 30px);
-  border-radius: 22px;
+  padding: 6.5cqw 7cqw;
+  border-radius: 5cqw;
   color: #fff;
   background: radial-gradient(120% 140% at 100% 0%, #2d6690 0%, var(--brand) 38%, var(--brand-deep) 100%);
   box-shadow: 0 2px 4px rgba(6,15,23,.18), 0 24px 48px -16px rgba(6,15,23,.55);
 }
 .gift-arcs { position: absolute; right: -18%; top: -32%; width: 78%; z-index: -1; fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1.5; }
-.gift-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.gift-num { display: flex; align-items: baseline; gap: 10px; }
-.gift-num b { font-family: var(--font-display); font-weight: 700; font-size: clamp(72px, 7.5vw, 110px); line-height: .82; letter-spacing: -0.04em; }
-.gift-num span { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 28px); text-transform: uppercase; letter-spacing: -0.01em; }
-.gift-sub { font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,.78); }
-.gift-to { display: flex; align-items: flex-end; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); }
-.gift-to i { flex: 1; height: 1px; margin-bottom: 4px; background: rgba(255,255,255,.4); }
+.gift-kicker { font-size: max(9px, 3.1cqw); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.gift-num { display: flex; align-items: baseline; gap: 2.4cqw; }
+.gift-num b { font-family: var(--font-display); font-weight: 700; font-size: 27cqw; line-height: .8; letter-spacing: -0.04em; }
+.gift-num span { font-family: var(--font-display); font-weight: 700; font-size: 6.6cqw; text-transform: uppercase; letter-spacing: -0.01em; }
+.gift-sub { font-size: max(10px, 3.7cqw); font-weight: 500; color: rgba(255,255,255,.8); }
+.gift-to { display: flex; align-items: flex-end; gap: 2.4cqw; font-size: max(8.5px, 2.9cqw); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.gift-to i { flex: 1; height: 1px; margin-bottom: .9cqw; background: rgba(255,255,255,.4); }
 
-/* Hero : la carte posée à droite, légèrement inclinée */
+/* Hero : la carte posée à droite, légèrement inclinée. Arrivée unique au chargement. */
 .hero-card { position: absolute; right: 64px; bottom: 84px; width: 380px; }
-.gift-hero { transform: rotate(-5deg); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.gift-hero { transform: rotate(-5deg); transition: transform .5s cubic-bezier(.16,1,.3,1); animation: gift-in .9s cubic-bezier(.16,1,.3,1) .15s backwards; }
 .hero-card:hover .gift-hero { transform: rotate(-2deg) translateY(-4px); }
-@media (max-width: 1100px) { .hero-card { display: none; } }
-@media (prefers-reduced-motion: reduce) { .gift-hero, .hero-card:hover .gift-hero { transition: none; } }
+@keyframes gift-in { from { transform: translateY(18px) rotate(2deg); filter: blur(4px); } to { transform: rotate(-5deg); filter: none; } }
+/* Tablette : en haut à droite de la photo */
+@media (max-width: 1100px) { .hero-card { right: 28px; bottom: auto; top: calc(110px + var(--banner-h)); width: 260px; } }
+/* Mobile : posée sur le bas de la bande photo */
+@media (max-width: 760px) {
+  .hero-card { right: 18px; top: calc(64px + var(--banner-h) + 138px); width: 168px; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .gift-hero { animation: none; transition: none; } .hero-card:hover .gift-hero { transform: rotate(-5deg); } }
 
 /* Pour vous ou pour offrir : deux colonnes séparées par un filet */
 .pourqui { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
@@ -679,6 +687,8 @@ h1, h2, h3, h4 {
   background: var(--soft); border: 1px solid var(--brand-100);
 }
 .offer-visual { max-width: 460px; justify-self: center; width: 100%; }
+.offer-visual .gift { transform: rotate(2deg); }
+@media (max-width: 900px) { .offer-visual { max-width: 380px; } .offer-visual .gift { transform: none; } }
 .offer-body .section-title { margin-bottom: 8px; }
 .offer-list { list-style: none; margin: 20px 0 0; padding: 0; }
 .offer-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 17px; color: var(--ink-2); border-top: 1px solid rgba(10,24,32,.07); }
