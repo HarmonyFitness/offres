@@ -216,7 +216,7 @@ window.OFFRE = {
   ],
 
   final: {
-    titre: 'Offrez du bien-être pour Noël',
+    titre: 'Le cadeau de Noël qui fait du bien',
     texteAvantPublic: 'La carte 10 entrées à CHF 199.– est en vente jusqu\'au 31 décembre.',
     textePublic: 'La carte 10 entrées à CHF 199.– est en vente jusqu\'au 31 décembre.',
     cta: 'J\'offre la carte'
