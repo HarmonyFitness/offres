@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -128,6 +128,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       linear-gradient(to top, rgba(8,18,30,.5) 0%, transparent 42%);
   }
 }
+/* Le bouton du hero mène au checkout : plein, blanc, c'est l'action principale de l'écran */
+:root[data-theme="noel"] .hero-cta { background: #fff; color: var(--brand-ink); border-color: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+:root[data-theme="noel"] .hero-cta:hover { background: var(--brand-50); }
+.pq-text .pq-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 22px; padding: 14px 24px; border-radius: 999px;
+  background: #fff; color: var(--brand-ink); font-size: 16px; font-weight: 700;
+  transition: background .18s, transform .18s;
+}
+.pq-text .pq-cta:hover { background: var(--brand-50); transform: translateY(-1px); }
+.pq-note + .pq-cta { margin-left: 12px; }
+@media (max-width: 600px) { .pq-text .pq-cta { display: flex; width: 100%; } .pq-note + .pq-cta { margin-left: 0; } }
 :root[data-theme="noel"] ::selection { background: var(--brand-200); color: var(--brand-ink); }
 :root[data-theme="noel"] .plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
 :root[data-theme="blackfriday"] {
@@ -1100,8 +1112,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       else utm = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {};
     } catch (e) { /* stockage indisponible : on garde les UTM de l'URL */ }
   })();
-  function buyUrl(f) {
-    var url = C.checkoutUrl + encodeURIComponent(f.produitId);
+  function buyUrl(f, pour) {
+    var url = C.checkoutUrl + encodeURIComponent(f.produitId) + (pour ? '&pour=' + encodeURIComponent(pour) : '');
     UTM_KEYS.forEach(function (k) { if (utm[k]) url += '&' + k + '=' + encodeURIComponent(utm[k]); });
     return url;
   }
@@ -1167,7 +1179,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       : '<div class="pq-card" aria-hidden="true">' + giftCard() + '</div>';
     return '<article class="pq' + (it.image ? ' pq-vous' : ' pq-offrir') + '">' + visuel +
       '<div class="pq-text"><h2>' + txt(it.titre) + '</h2><p>' + txt(it.texte) + '</p>' +
-      (it.note ? '<span class="pq-note">' + txt(it.note) + '</span>' : '') + '</div></article>';
+      (it.note ? '<span class="pq-note">' + txt(it.note) + '</span>' : '') +
+      (it.cta && C.formules[0].produitId ? '<a class="pq-cta hide-termine" href="' + esc(buyUrl(C.formules[0], it.pour)) + '" data-formule="' + esc(C.formules[0].id) +
+        '" data-position="' + esc(it.pour === 'cadeau' ? 'offrir' : 'pour-vous') + '" data-pour="' + esc(it.pour || '') + '">' + txt(it.cta) + '</a>' : '') +
+      '</div></article>';
   }).join('');
 
   /* ---------- Comment ça marche ---------- */
@@ -1175,6 +1190,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return '<li class="tl-row"><span class="tl-when">' + txt(it.quand) + '</span>' +
       '<div class="tl-what"><h3>' + txt(it.titre) + '</h3><p>' + txt(it.texte) + '</p></div></li>';
   }).join('');
+
+  /* ---------- Boutons d'achat : chaque bouton mène au checkout, le libellé dit l'intention ---------- */
+  (function () {
+    var f = C.formules[0];
+    [['.btn-topbar', 'header', null], ['.hero-cta', 'hero', null],
+     ['.sticky-cta a', 'sticky', null], ['.btn-light', 'final', 'cadeau']].forEach(function (b) {
+      var a = document.querySelector(b[0]);
+      if (!a || !f.produitId) return;
+      a.href = buyUrl(f, b[2]);
+      a.setAttribute('data-formule', f.id);
+      a.setAttribute('data-position', b[1]);
+      if (b[2]) a.setAttribute('data-pour', b[2]);
+    });
+  })();
 
   /* ---------- Bloc d'achat : la carte, ce qu'elle contient, le prix ---------- */
   (function () {
@@ -1344,7 +1373,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       event: C.gtmEvent,
       offre: C.utmCampaign,
       formule: a.getAttribute('data-formule'),
-      cta_position: a.getAttribute('data-position')
+      cta_position: a.getAttribute('data-position'),
+      pour: a.getAttribute('data-pour') || ''
     });
   });
 

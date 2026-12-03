@@ -65,10 +65,12 @@ window.OFFRE = {
       { titre: 'Pour vous',
         texte: 'Venez quand vous voulez, sans abonnement. 10 séances à votre rythme, dans le club qui vous arrange ce jour-là.',
         image: 'images/pourvous.jpg',
-        alt: 'Cours collectif dans un club Harmony' },
+        alt: 'Cours collectif dans un club Harmony',
+        cta: 'Je la prends pour moi', pour: 'moi' },
       { titre: 'Pour offrir',
         texte: 'Un cadeau bien-être à glisser sous le sapin. Indiquez que c\'est un cadeau au moment de la commande, et la carte sera préparée au nom de la personne.',
-        note: 'PDF à imprimer envoyé par e-mail' }
+        note: 'PDF à imprimer envoyé par e-mail',
+        cta: 'J\'offre la carte', pour: 'cadeau' }
     ]
   },
 
@@ -217,7 +219,7 @@ window.OFFRE = {
     titre: 'Offrez du bien-être pour Noël',
     texteAvantPublic: 'La carte 10 entrées à CHF 199.– est en vente jusqu\'au 31 décembre.',
     textePublic: 'La carte 10 entrées à CHF 199.– est en vente jusqu\'au 31 décembre.',
-    cta: 'Je commande la carte'
+    cta: 'J\'offre la carte'
   },
 
   termine: {
