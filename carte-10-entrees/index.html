@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -119,6 +119,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 :root[data-theme="noel"] .btn-topbar { background: var(--cta); color: #fff; border-color: var(--cta); }
 :root[data-theme="noel"] .btn-topbar:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+/* Hero desktop : photo en miroir et agrandie, le visage passe à droite du titre */
+@media (min-width: 901px) {
+  :root[data-theme="noel"].has-hero-img .hero-bg { transform: scaleX(-1); background-size: 118% auto; background-position: 100% 100%; }
+  :root[data-theme="noel"].has-hero-img .hero::before {
+    background:
+      linear-gradient(to right, rgba(8,18,30,.86) 0%, rgba(8,18,30,.7) 30%, rgba(8,18,30,.25) 52%, transparent 68%),
+      linear-gradient(to top, rgba(8,18,30,.5) 0%, transparent 42%);
+  }
+}
 :root[data-theme="noel"] ::selection { background: var(--brand-200); color: var(--brand-ink); }
 :root[data-theme="noel"] .plans { grid-template-columns: minmax(0, 560px); justify-content: center; }
 :root[data-theme="blackfriday"] {
@@ -686,24 +695,18 @@ h1, h2, h3, h4 {
   .pq-text { padding: 24px 22px 26px; }
 }
 
-/* Comment ça marche : 3 étapes reliées par une ligne */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; isolation: isolate; }
-.steps::before { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: var(--brand-100); z-index: -1; }
-.step-num {
-  width: 46px; height: 46px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--brand); color: #fff;
-  font-family: var(--font-display); font-weight: 700; font-size: 20px;
-  box-shadow: 0 0 0 6px var(--canvas);
-}
-.step h3 { margin-top: 20px; font-size: 21px; letter-spacing: -0.01em; }
-.step p { margin: 8px 0 0; font-size: 17px; line-height: 1.55; color: var(--ink-3); max-width: 34ch; }
-@media (max-width: 760px) {
-  .steps { grid-template-columns: 1fr; gap: 28px; }
-  .steps::before { top: 22px; bottom: 22px; left: 22px; right: auto; width: 2px; height: auto; }
-  .step { display: grid; grid-template-columns: 46px 1fr; column-gap: 18px; }
-  .step h3 { margin-top: 10px; }
-  .step p { grid-column: 2; }
+/* Comment ça marche : un calendrier, chaque ligne ouverte par son échéance */
+.timeline-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 64px; align-items: start; }
+.timeline-wrap .section-title { position: sticky; top: calc(110px + var(--banner-h)); }
+.timeline { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.tl-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.tl-when { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; letter-spacing: -0.02em; color: var(--brand); }
+.tl-what h3 { font-family: var(--font-sans); text-transform: none; font-size: 18px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.tl-what p { margin: 6px 0 0; font-size: 17px; line-height: 1.55; color: var(--ink-3); max-width: 46ch; }
+@media (max-width: 900px) {
+  .timeline-wrap { grid-template-columns: 1fr; }
+  .timeline-wrap .section-title { position: static; }
+  .tl-row { grid-template-columns: 1fr; padding: 22px 0; }
 }
 
 /* Bloc d'achat */
@@ -981,11 +984,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <!-- ============ COMMENT ÇA MARCHE ============ -->
-  <section class="section shell" aria-labelledby="t-etapes">
-    <div class="section-head">
-      <h2 class="section-title" id="t-etapes" data-t="etapes.titre"></h2>
-    </div>
-    <ol class="steps" id="etapes"></ol>
+  <section class="section shell timeline-wrap" aria-labelledby="t-etapes">
+    <h2 class="section-title" id="t-etapes" data-t="etapes.titre"></h2>
+    <ol class="timeline" id="etapes"></ol>
   </section>
 
   <!-- ============ LA CARTE · ACHAT ============ -->
@@ -1170,9 +1171,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }).join('');
 
   /* ---------- Comment ça marche ---------- */
-  el('etapes').innerHTML = C.etapes.items.map(function (it, i) {
-    return '<li class="step"><span class="step-num" aria-hidden="true">' + (i + 1) + '</span>' +
-      '<h3>' + txt(it.titre) + '</h3><p>' + txt(it.texte) + '</p></li>';
+  el('etapes').innerHTML = C.etapes.items.map(function (it) {
+    return '<li class="tl-row"><span class="tl-when">' + txt(it.quand) + '</span>' +
+      '<div class="tl-what"><h3>' + txt(it.titre) + '</h3><p>' + txt(it.texte) + '</p></div></li>';
   }).join('');
 
   /* ---------- Bloc d'achat : la carte, ce qu'elle contient, le prix ---------- */

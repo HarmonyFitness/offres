@@ -75,12 +75,18 @@ window.OFFRE = {
   etapes: {
     titre: 'Comment ça marche',
     items: [
-      { titre: 'Commandez en ligne',
+      { quand: 'Aujourd\'hui',
+        titre: 'Vous commandez en ligne',
         texte: 'Choisissez le club de retrait et payez en une fois, par carte ou TWINT.' },
-      { titre: 'Recevez la confirmation',
-        texte: 'Un e-mail confirme la commande. Pour un cadeau, il contient le PDF à imprimer.' },
-      { titre: 'Activez la carte en club',
-        texte: 'Présentez l\'e-mail ou le PDF à l\'accueil, au plus tard le 15 janvier 2027. La carte est ensuite valable 3 mois.' }
+      { quand: 'Dans la foulée',
+        titre: 'Vous recevez la confirmation',
+        texte: 'Par e-mail. Pour un cadeau, elle contient le PDF à imprimer et à glisser sous le sapin.' },
+      { quand: 'Jusqu\'au 15 janvier 2027',
+        titre: 'La carte s\'active en club',
+        texte: 'Présentez l\'e-mail ou le PDF à l\'accueil du club choisi.' },
+      { quand: 'Pendant 3 mois',
+        titre: '10 entrées, dans les 9 clubs',
+        texte: 'Plateau, wellness et cours collectifs, au rythme de chacun.' }
     ]
   },
 
