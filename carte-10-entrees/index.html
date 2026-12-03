@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -660,16 +660,16 @@ h1, h2, h3, h4 {
 .pourqui { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .pq {
   position: relative; overflow: hidden; isolation: isolate;
-  min-height: 460px; border-radius: 24px;
+  min-height: 520px; border-radius: 24px;
   display: flex; flex-direction: column; justify-content: flex-end;
   color: #fff; background: var(--brand-deep);
 }
 .pq-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .pq-vous::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,18,30,.92) 0%, rgba(8,18,30,.55) 42%, rgba(8,18,30,0) 72%); }
 .pq-offrir { background: radial-gradient(90% 80% at 85% 10%, #2d6690 0%, var(--brand) 40%, var(--brand-deep) 100%); }
-.pq-card { position: absolute; top: 40px; right: -36px; width: 62%; container-type: inline-size; transform: rotate(8deg); }
+.pq-card { position: absolute; top: 36px; right: -28px; width: 50%; container-type: inline-size; transform: rotate(8deg); }
 .pq-card .gift { box-shadow: 0 2px 4px rgba(6,15,23,.25), 0 30px 60px -20px rgba(0,0,0,.6); }
-.pq-text { padding: 36px 40px 40px; }
+.pq-text { position: relative; padding: 36px 40px 40px; }
 .pq h2 { color: #fff; font-size: clamp(30px, 3vw, 44px); letter-spacing: -0.03em; line-height: 1; }
 .pq p { margin: 14px 0 0; font-size: 17.5px; line-height: 1.55; color: rgba(255,255,255,.86); max-width: 42ch; }
 .pq-note {
@@ -681,8 +681,8 @@ h1, h2, h3, h4 {
 .pq-note::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 @media (max-width: 760px) {
   .pourqui { grid-template-columns: 1fr; gap: 14px; }
-  .pq { min-height: 400px; border-radius: 18px; }
-  .pq-card { top: 28px; right: -24px; width: 64%; }
+  .pq { min-height: 440px; border-radius: 18px; }
+  .pq-card { top: 26px; right: -20px; width: 58%; }
   .pq-text { padding: 24px 22px 26px; }
 }
 
