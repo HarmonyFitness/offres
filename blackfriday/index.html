@@ -958,11 +958,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   /* ---------- UTM : transmis aux liens d'achat ---------- */
-  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
   var utm = {};
   (function () {
     var p = new URLSearchParams(location.search);
     UTM_KEYS.forEach(function (k) { var v = p.get(k); if (v) utm[k] = v; });
+    // Sans utm_source, on déduit l'origine pour que la boutique la connaisse quand même :
+    // identifiant de clic Google Ads ou Meta, sinon site d'où vient la visite (moteur de recherche, harmony.ch, autre site).
+    if (!utm.utm_source) {
+      var ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) { ref = ''; }
+      if (utm.gclid || utm.gbraid || utm.wbraid) { utm.utm_source = 'google'; utm.utm_medium = 'cpc'; }
+      else if (utm.fbclid) { utm.utm_source = 'meta'; utm.utm_medium = 'paid_social'; }
+      else if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|qwant)\./.test(ref)) { utm.utm_source = ref.match(/(google|bing|duckduckgo|yahoo|ecosia|qwant)/)[1]; utm.utm_medium = 'organic'; }
+      else if (ref && ref !== 'offres.harmony.ch' && ref !== location.hostname) { utm.utm_source = ref; utm.utm_medium = 'referral'; }
+      if (utm.utm_source && !utm.utm_campaign) utm.utm_campaign = C.utmCampaign;
+    }
     var KEY = 'offre_' + C.slug + '_utm';
     try {
       if (Object.keys(utm).length) sessionStorage.setItem(KEY, JSON.stringify(utm));
