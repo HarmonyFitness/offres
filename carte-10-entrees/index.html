@@ -17,7 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="https://offres.harmony.ch/carte-10-entrees" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_CH" />
-<meta property="og:image" content="https://offres.harmony.ch/carte-10-entrees/images/og-carte.jpg" />
+<meta property="og:image" content="https://offres.harmony.ch/carte-10-entrees/images/og-carte.jpg?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -25,12 +25,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="theme-color" content="#0b2131" />
 
 <link rel="icon" type="image/png" href="images/favicon-harmony.png" />
-<link rel="preload" as="image" href="images/hero-carte.jpg" fetchpriority="high" />
+<link rel="preload" as="image" href="images/hero-carte.jpg?v=2" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=21"></script>
+<script src="config.js?v=22"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -119,12 +119,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 :root[data-theme="noel"] .btn-topbar { background: var(--cta); color: #fff; border-color: var(--cta); }
 :root[data-theme="noel"] .btn-topbar:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
-/* Hero desktop : photo en miroir et agrandie, le visage passe à droite du titre */
+/* Hero desktop : photo plein cadre, le visage à droite du titre */
 @media (min-width: 901px) {
-  /* Photo jusqu'en haut du hero, sans fondu sombre : le header opaque reste lisible par-dessus */
+  /* Photo jusqu'en haut du hero, sans fondu sombre : le header opaque reste lisible par-dessus.
+     Le fichier est déjà en miroir (personnes à droite, titre sur le mur à gauche). */
   :root[data-theme="noel"].has-hero-img .hero-bg {
     top: 0; -webkit-mask-image: none; mask-image: none;
-    transform: scaleX(-1); background-size: 118% auto; background-position: 100% 100%;
+    background-size: cover; background-position: 50% 40%;
   }
   :root[data-theme="noel"].has-hero-img .hero::before {
     background:
@@ -144,8 +145,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .pq-text .pq-cta:hover { background: var(--brand-50); transform: translateY(-1px); }
 .pq-note + .pq-cta { margin-left: 12px; }
 @media (max-width: 600px) { .pq-text .pq-cta { display: flex; width: 100%; } .pq-note + .pq-cta { margin-left: 0; } }
-/* Tablette et mobile : la photo démarre tout en haut, sans voile ni fondu au-dessus */
+/* Tablette et mobile : la photo démarre tout en haut, sans voile ni fondu au-dessus.
+   Cadrage décalé vers la droite pour garder le visage de la coureuse dans l'écran. */
 @media (max-width: 900px) {
+  :root[data-theme="noel"].has-hero-img .hero-bg { background-position: 74% 0; }
   :root[data-theme="noel"].has-hero-img .hero::before {
     background: linear-gradient(to bottom, transparent 0%, transparent 35%, rgba(8,18,30,.75) 60%, rgba(8,18,30,.94) 100%);
   }

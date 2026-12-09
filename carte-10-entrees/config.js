@@ -28,7 +28,7 @@ window.OFFRE = {
   checkoutUrl: 'https://souscription.harmony.ch/paiement/?add-to-cart=',
 
   visuels: {
-    hero: 'images/hero-carte.jpg',          // même photo que la page « aucune offre en cours » (/)
+    hero: 'images/hero-carte.jpg?v=2',      // visuel Noël d'Axelle, déjà retourné en miroir
     heroAlt: 'Membres Harmony dans un club',
     final: 'images/final-carte.jpg',
     finalAlt: 'Cours collectif dans un club Harmony'
