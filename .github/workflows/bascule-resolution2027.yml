@@ -1,0 +1,102 @@
+name: Bascule Offre Résolutions 2027
+
+# Ouverture : lundi 21.12.2026 à 9h45 (Paris)
+#   - retire le mot de passe de /resolution2027/ (bloc « Accès protégé » de resolution2027/.htaccess)
+#   - / redirige vers /resolution2027/ (offre en cours)
+#   cron 08:45 UTC le 21.12 = 09:45 CET. Latence GitHub Actions : 5 à 15 min, d'où 9h45 pour être prêt à 10h.
+# Fermeture : après la fin de l'offre (lundi 01.02.2027 23h59)
+#   - / revient à la page « aucune offre en cours »
+#   - /resolution2027 rejoint la liste des offres closes (redirigée vers /)
+#   cron 23:00 UTC le 01.02 = 00:00 CET le 02.02.
+# Garde-fou : chaque bascule ne tourne qu'à sa date prévue (le cron se répéterait sinon chaque année).
+# Lancement manuel possible (workflow_dispatch) avec le choix ouverture / fermeture.
+
+on:
+  schedule:
+    - cron: '45 8 21 12 *'
+    - cron: '0 23 1 2 *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "ouverture ou fermeture"
+        required: true
+        default: ouverture
+        type: choice
+        options: [ouverture, fermeture]
+
+jobs:
+  bascule:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Choix de l'action
+        id: act
+        run: |
+          Y=$(date -u +%Y)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then A="${{ inputs.action }}";
+          elif [ "${{ github.event.schedule }}" = "45 8 21 12 *" ]; then
+            [ "$Y" = "2026" ] && A=ouverture || A=rien;
+          else
+            [ "$Y" = "2027" ] && A=fermeture || A=rien;
+          fi
+          echo "action=$A" >> "$GITHUB_OUTPUT"; echo "Action : $A"
+
+      - name: Modifier les .htaccess
+        if: steps.act.outputs.action != 'rien'
+        run: |
+          python3 - "${{ steps.act.outputs.action }}" <<'PY'
+          import re, sys
+          action = sys.argv[1]
+          LINE = 'RewriteRule ^$ /resolution2027/ [R=302,L]'
+          COMMENT = '# Offre Résolutions 2027 : / redirige vers /resolution2027/ (bascule auto)'
+          root = open('.htaccess').read()
+          if action == 'ouverture':
+              # 1. Retirer le mot de passe de la landing
+              p = 'resolution2027/.htaccess'
+              s = open(p).read()
+              i = s.find("\n# Accès protégé")
+              if i != -1:
+                  j = s.find('ErrorDocument 401', i)
+                  j = s.find('\n', j) + 1 if j != -1 else len(s)
+                  s = s[:i] + '\n' + s[j:]
+                  open(p, 'w').write(s.rstrip('\n') + '\n')
+              # 2. / redirige vers la landing
+              if LINE not in root:
+                  root = root.rstrip('\n') + '\n\n' + COMMENT + '\n' + LINE + '\n'
+          else:
+              root = root.replace('\n' + COMMENT + '\n' + LINE + '\n', '\n').replace(LINE + '\n', '')
+              root = root.replace('|blackfriday|blackfriday-maa)', '|blackfriday|blackfriday-maa|resolution2027)', 1)
+              root = root.replace('#     /blackfriday, /blackfriday-maa (Offres Black Friday 888, terminées le 01.12.2026)',
+                                  '#     /blackfriday, /blackfriday-maa (Offres Black Friday 888, terminées le 01.12.2026)\n#     /resolution2027 (Offre Résolutions 2027, terminée le 01.02.2027)', 1)
+          open('.htaccess', 'w').write(root)
+          PY
+          echo "--- .htaccess (fin)"; tail -6 .htaccess
+          echo "--- resolution2027/.htaccess"; cat resolution2027/.htaccess
+
+      - name: Commit et push
+        if: steps.act.outputs.action != 'rien'
+        run: |
+          git config user.name "harmony-scheduler[bot]"
+          git config user.email "harmony-scheduler@users.noreply.github.com"
+          git add .htaccess resolution2027/.htaccess
+          git diff --cached --quiet && echo "Rien à changer" || { git commit -m "Résolutions 2027 : bascule (${{ steps.act.outputs.action }})"; git push origin main; }
+
+      - name: Deploy via FTP
+        if: steps.act.outputs.action != 'rien'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_PATH }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
