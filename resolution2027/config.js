@@ -38,7 +38,7 @@ window.OFFRE = {
   },
 
   liens: {
-    conditions:      'https://souscription.harmony.ch/termes-et-conditions/',   // CGV (nouvel onglet)
+    conditions:      'https://souscription.harmony.ch/termes-et-conditions/#offre-resolutions-2027',   // CGV, partie 3 de l'offre (nouvel onglet)
     mentionsLegales: 'https://www.harmony.ch/mentions-legales',
     confidentialite: 'https://www.harmony.ch/politique-de-confidentialite',
     contactEmail:    'info@harmony.ch'
