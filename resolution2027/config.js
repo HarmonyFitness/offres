@@ -60,7 +60,7 @@ window.OFFRE = {
     badgeSaison: 'Offre Résolutions 2027',           // bandeau bleu pétrole incliné (hero et bloc final)
     surtitre: '',
     prix: '-250 CHF',
-    titre: 'sur votre abonnement annuel',
+    titre: 'sur votre abonnement fitness annuel',
     prixLigne: 'Dès CHF 949.– l\'année|ou 12x CHF 79.– sans\u00a0frais\u00a0avec\u00a0HeyLight',
     sousTitre: 'C\'est ça, l\'effet Harmony.',
     reassurance: '7 ou 10 clubs à Genève et dans le canton de Vaud',   // sous le bouton
