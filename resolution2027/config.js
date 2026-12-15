@@ -54,7 +54,6 @@ window.OFFRE = {
     titre: 'sur votre abonnement annuel',
     prixLigne: 'Dès CHF 949.– l\'année|ou 12x CHF 79.– sans\u00a0frais\u00a0avec\u00a0HeyLight',
     sousTitre: 'C\'est ça, l\'effet Harmony.',
-    avantOuverture: 'Ouverture de l\'offre le lundi 21 décembre à 10h',   // affiché seulement avant l'ouverture
     reassurance: '7 ou 10 clubs à Genève et dans le canton de Vaud',   // sous le bouton
     cta: 'Je choisis ma formule',
     recapTitre: 'Deux formules, -250 CHF'   // encart à droite du hero (desktop), mène aux cartes

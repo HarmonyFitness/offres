@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -181,6 +181,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --glass-bg: linear-gradient(135deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.78) 100%);
 }
 :root[data-theme="rentree"] .banner { background: var(--brand-deep); color: #fff; }
+:root[data-theme="rentree"].phase-avant,
 :root[data-theme="rentree"].phase-public { --banner-h: 38px; }
 :root[data-theme="rentree"] .hero h1 .h1-price {
   display: inline-block; color: #fff; background: var(--accent);
@@ -259,11 +260,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 
 
-/* Avant l'ouverture (21.12 10h) : page en ligne mais offre pas encore active.
-   Aucun bouton d'achat, aucun bandeau ; une seule ligne annonce l'ouverture.
-   Aperçu de l'offre active : ajouter ?now=2026-12-21T10:00:00%2B01:00 à l'URL. */
-:root[data-theme="rentree"].phase-avant .hide-termine { display: none !important; }
-:root[data-theme="rentree"].phase-avant { --banner-h: 0px; }
+/* Boutons d'achat et compte à rebours visibles dès la mise en ligne (avant comme après le 21.12) */
 .hero-soon {
   margin: 30px 0 0; display: inline-block; padding: 12px 18px; border-radius: 8px;
   background: rgba(255,255,255,.12); color: #fff; font-weight: 600; font-size: 16px;
@@ -950,7 +947,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="hero-sub" data-t="hero.sousTitre"></p>
     <a class="hero-cta hide-termine" href="#formules" data-t="hero.cta"></a>
     <p class="hero-trust hide-termine" data-t="hero.reassurance"></p>
-    <p class="hero-soon only-avant" data-t="hero.avantOuverture"></p>
     <div class="ended-box only-termine" data-ended></div>
   </div>
   <nav class="hero-recap hide-termine" id="hero-recap" aria-label="Les deux formules"></nav>
