@@ -118,7 +118,7 @@ window.OFFRE = {
   formules: [
     {
       id: 'essential',
-      produitId: '91',                       // [À confirmer] Essential - Full Access - Annuel (prix promo) ou produit dédié
+      produitId: '55860',                    // OFFRE RÉSOLUTIONS 2027 ESSENTIAL (WooCommerce, ex-produit rentrée 250 CHF)
       titre: 'Essential',
       badge: '',
       categories: ['gym', 'essential'],
@@ -136,7 +136,7 @@ window.OFFRE = {
     },
     {
       id: 'premium',
-      produitId: '95',                       // [À confirmer] Premium - Full Access - Annuel (prix promo) ou produit dédié
+      produitId: '55858',                    // OFFRE RÉSOLUTIONS 2027 PREMIUM (WooCommerce, ex-produit rentrée 250 CHF)
       titre: 'Premium',
       badge: 'Accès complet',
       categories: ['gym', 'essential', 'premium'],
