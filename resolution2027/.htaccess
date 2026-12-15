@@ -10,6 +10,8 @@
 # À retirer le 21.12 avant 10h : supprimer ce bloc, sinon pubs et e-mails mènent sur une page bloquée.
 RewriteEngine On
 RewriteCond %{HTTP:Authorization} !^Basic\ bWFya2V0aW5nOm1hcmtldGluZw==$
+# Robots de Meta autorisés, pour que la vérification des pubs voie la page
+RewriteCond %{HTTP_USER_AGENT} !(facebookexternalhit|facebookcatalog|Facebot|meta-externalads|meta-externalagent) [NC]
 RewriteRule ^ - [R=401,L]
 <IfModule mod_headers.c>
   Header always set WWW-Authenticate "Basic realm=\"Harmony offres\"" "expr=%{REQUEST_STATUS} == 401"
