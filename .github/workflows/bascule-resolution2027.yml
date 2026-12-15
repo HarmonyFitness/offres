@@ -1,12 +1,12 @@
 name: Bascule Offre Résolutions 2027
 
 # Ouverture : lundi 21.12.2026 à 10h00 (Paris)
-#   - retire le mot de passe de /resolution2027/ (bloc « Accès protégé » de resolution2027/.htaccess)
+#   - retire le mot de passe de /resolution2027/ et /resolution2027-maa/ (bloc « Accès protégé » des .htaccess)
 #   - / redirige vers /resolution2027/ (offre en cours)
 #   cron 09:00 UTC le 21.12 = 10:00 CET (même heure que la publication des produits). Latence GitHub Actions : 5 à 15 min.
 # Fermeture : après la fin de l'offre (lundi 01.02.2027 23h59)
 #   - / revient à la page « aucune offre en cours »
-#   - /resolution2027 rejoint la liste des offres closes (redirigée vers /)
+#   - /resolution2027 et /resolution2027-maa rejoignent la liste des offres closes (redirigées vers /)
 #   cron 23:00 UTC le 01.02 = 00:00 CET le 02.02.
 # Garde-fou : chaque bascule ne tourne qu'à sa date prévue (le cron se répéterait sinon chaque année).
 # Lancement manuel possible (workflow_dispatch) avec le choix ouverture / fermeture.
@@ -58,20 +58,20 @@ jobs:
           root = open('.htaccess').read()
           if action == 'ouverture':
               # 1. Retirer le mot de passe de la landing
-              p = 'resolution2027/.htaccess'
-              s = open(p).read()
-              i = s.find("\n# Accès protégé")
-              if i != -1:
-                  j = s.find('ErrorDocument 401', i)
-                  j = s.find('\n', j) + 1 if j != -1 else len(s)
-                  s = s[:i] + '\n' + s[j:]
-                  open(p, 'w').write(s.rstrip('\n') + '\n')
+              for p in ('resolution2027/.htaccess', 'resolution2027-maa/.htaccess'):
+                  s = open(p).read()
+                  i = s.find("\n# Accès protégé")
+                  if i != -1:
+                      j = s.find('ErrorDocument 401', i)
+                      j = s.find('\n', j) + 1 if j != -1 else len(s)
+                      s = s[:i] + '\n' + s[j:]
+                      open(p, 'w').write(s.rstrip('\n') + '\n')
               # 2. / redirige vers la landing
               if LINE not in root:
                   root = root.rstrip('\n') + '\n\n' + COMMENT + '\n' + LINE + '\n'
           else:
               root = root.replace('\n' + COMMENT + '\n' + LINE + '\n', '\n').replace(LINE + '\n', '')
-              root = root.replace('|blackfriday|blackfriday-maa)', '|blackfriday|blackfriday-maa|resolution2027)', 1)
+              root = root.replace('|blackfriday|blackfriday-maa)', '|blackfriday|blackfriday-maa|resolution2027|resolution2027-maa)', 1)
               root = root.replace('#     /blackfriday, /blackfriday-maa (Offres Black Friday 888, terminées le 01.12.2026)',
                                   '#     /blackfriday, /blackfriday-maa (Offres Black Friday 888, terminées le 01.12.2026)\n#     /resolution2027 (Offre Résolutions 2027, terminée le 01.02.2027)', 1)
           open('.htaccess', 'w').write(root)
@@ -84,7 +84,7 @@ jobs:
         run: |
           git config user.name "harmony-scheduler[bot]"
           git config user.email "harmony-scheduler@users.noreply.github.com"
-          git add .htaccess resolution2027/.htaccess
+          git add .htaccess resolution2027/.htaccess resolution2027-maa/.htaccess
           git diff --cached --quiet && echo "Rien à changer" || { git commit -m "Résolutions 2027 : bascule (${{ steps.act.outputs.action }})"; git push origin main; }
 
       - name: Deploy via FTP
