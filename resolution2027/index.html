@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=19"></script>
+<script src="config.js?v=20"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -318,6 +318,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 :root[data-theme="rentree"]:not(.hors-hero) .btn-topbar { display: none; }
+/* Dans le hero, le logo défile avec la page (pas collé en haut) ; la barre fixe ne revient qu'après le hero */
+:root[data-theme="rentree"]:not(.hors-hero) .topbar { position: absolute; }
 :root[data-theme="rentree"]:not(.hors-hero) .logo-img { height: 32px; filter: drop-shadow(0 1px 8px rgba(0,0,0,.5)); }  /* lisible sur le mur clair (mobile) */
 @media (max-width: 900px) { :root[data-theme="rentree"]:not(.hors-hero) .topbar { left: 13px; } }
 
