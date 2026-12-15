@@ -108,7 +108,7 @@ window.OFFRE = {
       sousPrix: 'ou 12x CHF 62.– sans frais avec HeyLight',
       puces: [
         { texte: 'Tous les cours collectifs de votre discipline, parmi les 7', diff: true },
-        'Le club de fitness Gym by Harmony, dans la même rue : musculation, cardio, poids libres et street workout'
+        'Accès au club de fitness Gym by Harmony'
       ],
       cta: 'Je m\'abonne'
     },
@@ -129,7 +129,7 @@ window.OFFRE = {
       sousPrix: 'ou 12x CHF 104.– sans frais avec HeyLight',
       puces: [
         { texte: 'Tous les cours collectifs des 7 disciplines', diff: true },
-        'Le club de fitness Gym by Harmony, dans la même rue : musculation, cardio, poids libres et street workout'
+        'Accès au club de fitness Gym by Harmony'
       ],
       cta: 'Je m\'abonne'
     },
@@ -152,7 +152,7 @@ window.OFFRE = {
         { texte: 'Tous les cours collectifs des 7 disciplines', diff: true },
         { texte: 'Tous les clubs Harmony Fitness à Genève et Vaud, cours collectifs compris', diff: true },
         { texte: '6 séances de coaching sur l\'année', diff: true },
-        'Le club de fitness Gym by Harmony, dans la même rue : musculation, cardio, poids libres et street workout'
+        'Accès au club de fitness Gym by Harmony'
       ],
       cta: 'Je m\'abonne'
     }
@@ -163,9 +163,11 @@ window.OFFRE = {
     titre: 'Les disciplines de l\'Academy',
     sousTitre: 'Sept disciplines pour adultes, tous niveaux.',
     // Dernière case de la grille : ce que chaque formule donne (même ordre que "formules")
+    // Une note par formule, dans l'ordre de "formules" ; '' = formule absente de cette case
     notes: [
-      'ONE MAA : une discipline, que vous choisissez au centre.',
-      'FULL MAA et FULL HARMONY MAA : tous les cours collectifs de la MAA, toutes disciplines.'
+      'Une discipline, que vous choisissez au centre.',
+      'Tous les cours collectifs de la MAA, toutes disciplines.',
+      ''
     ]
   },
   disciplines: [   // descriptions reprises des pages disciplines de maa-academy.ch
