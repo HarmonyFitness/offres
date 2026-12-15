@@ -28,7 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" href="fonts/Kobe1.1-Bold.woff" as="font" type="font/woff" crossorigin />
 <link rel="preload" as="image" href="images/hero-resolution-maa.jpg" media="(min-width: 901px)" fetchpriority="high" />
 
-<script src="config.js?v=13"></script>
+<script src="config.js?v=14"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -372,6 +372,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 :root[data-theme="rentree"] .plan-cta { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
 /* Logo MAA (carré) un peu plus grand dans le hero */
 :root[data-theme="rentree"]:not(.hors-hero) .logo-img { height: 44px; }
+
+
+/* ---------- Micro-corrections (relecture section par section) ---------- */
+/* Bloc final : intitulé du compte à rebours au-dessus des cases, le tout centré sous le bouton */
+:root[data-theme="rentree"] .closing .countdown { flex-direction: column; gap: 12px; margin-top: 36px; }
+:root[data-theme="rentree"] .closing .countdown-label { font-size: 15px; letter-spacing: .01em; }
+:root[data-theme="rentree"] .countdown-label::before { animation: none; box-shadow: none; }
+/* Titres sans mot isolé en fin de ligne */
+:root[data-theme="rentree"] .closing h2,
+:root[data-theme="rentree"] .section-head h2,
+:root[data-theme="rentree"] .closing p { text-wrap: balance; }
+:root[data-theme="rentree"] footer, :root[data-theme="rentree"] .site-footer { background: var(--brand-deep); }   /* pied de page bleu nuit MAA plutôt que noir */
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(100px + var(--banner-h)); }

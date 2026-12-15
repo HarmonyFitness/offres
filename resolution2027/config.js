@@ -75,7 +75,7 @@ window.OFFRE = {
     sousTitre: 'Tout ce qui est compris, ligne par ligne.'
   },
 
-  reassurance: 'Paiement sécurisé, HeyLight proposé au paiement.',   // sous chaque bouton d'achat
+  reassurance: 'Paiement sécurisé.',   // sous chaque bouton d'achat
   tagDiff: 'Premium',                                               // étiquette des lignes réservées au Premium
 
   /* Clubs · catégorie : 'gym' | 'essential' | 'premium'
@@ -126,7 +126,7 @@ window.OFFRE = {
       resume: 'CHF 949.–, 7 clubs',            // encart du hero
       prix: 'CHF 949.–',
       prixBarre: 'CHF 1\'199.–',
-      duree: '12 mois',
+      duree: '12 mois',                     // affichée une seule fois, dans l'encadré « Durée »
       sousPrix: 'ou en 12x CHF 79.– sans frais avec HeyLight',
       inclus: {
         fitness: true, wellness: true, cours: true, aqua: false, linge: false,
@@ -144,7 +144,7 @@ window.OFFRE = {
       resume: 'CHF 1\'349.–, 10 clubs',
       prix: 'CHF 1\'349.–',
       prixBarre: 'CHF 1\'599.–',
-      duree: '12 mois',
+      duree: '12 mois',                     // affichée une seule fois, dans l'encadré « Durée »
       sousPrix: 'ou en 12x CHF 112.– sans frais avec HeyLight',
       inclus: {
         fitness: true, wellness: true, cours: true, aqua: true, linge: true,

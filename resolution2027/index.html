@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=21"></script>
+<script src="config.js?v=22"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -350,6 +350,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Prix sur 2 lignes nettes */
   :root[data-theme="rentree"] .hero-price-line { font-size: 17px; }
 }
+
+
+/* ---------- Micro-corrections (relecture section par section) ---------- */
+/* Bloc final : intitulé du compte à rebours au-dessus des cases, le tout centré sous le bouton */
+:root[data-theme="rentree"] .closing .countdown { flex-direction: column; gap: 12px; margin-top: 36px; }
+:root[data-theme="rentree"] .closing .countdown-label { font-size: 15px; letter-spacing: .01em; }
+:root[data-theme="rentree"] .countdown-label::before { animation: none; box-shadow: none; }
+/* Titres sans mot isolé en fin de ligne */
+:root[data-theme="rentree"] .closing h2,
+:root[data-theme="rentree"] .section-head h2,
+:root[data-theme="rentree"] .closing p { text-wrap: balance; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(100px + var(--banner-h)); }
@@ -1265,7 +1276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '</div>' +
       '<ul class="features-list">' + lignes + '</ul>' +
       '<div class="plan-price-block">' +
-                '<div class="plan-price"><span class="amount">' + txt(f.prix) + '</span><span class="per">pour ' + txt(f.duree) + '</span></div>' +
+                '<div class="plan-price"><span class="amount">' + txt(f.prix) + '</span></div>'   /* durée déjà dans l'encadré « Durée » */ +
         (f.prixBarre ? '<div class="price-was"><span class="price-off">-250 CHF</span>au lieu de <s>' + txt(f.prixBarre) + '</s></div>' : '') +
         '<div class="price-meta">' + txt(f.sousPrix) + '</div>' +
         buyCta(f, 'carte') +
