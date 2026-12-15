@@ -44,6 +44,15 @@ window.OFFRE = {
     contactEmail:    'info@harmony.ch'
   },
 
+  /* Temps forts de fin d'offre · les textes changent tout seuls à la date indiquée (heure de Zurich).
+     Calés sur le brief : visuels « Derniers jours » dès le lundi 25 janvier, dernier jour le 1er février. */
+  moments: [
+    { debut: '2027-01-25T00:00:00+01:00', badge: 'Derniers jours', bandeau: 'Derniers jours',
+      finalTitre: 'Derniers jours : l\'offre se termine le 1er février' },
+    { debut: '2027-02-01T00:00:00+01:00', badge: 'Dernier jour', bandeau: 'Dernier jour, fin ce soir à 23h59',
+      finalTitre: 'Dernier jour : l\'offre se termine ce soir à 23h59' }
+  ],
+
   /* Bandeau fixé en haut, avec le décompte jusqu'à la fin de l'offre */
   bandeau: { titre: 'Offre Résolutions 2027', texte: 'Fin de l\'offre dans' },
 

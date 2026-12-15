@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -261,6 +261,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 /* Boutons d'achat et compte à rebours visibles dès la mise en ligne (avant comme après le 21.12) */
+@media (max-width: 420px) { :root[data-theme="rentree"].moment-fin .banner-titre, :root[data-theme="rentree"].moment-fin .banner-sep { display: inline; } :root[data-theme="rentree"].moment-fin .banner > span:not(.banner-titre):not(.banner-sep) { display: none; } }
 .hero-soon {
   margin: 30px 0 0; display: inline-block; padding: 12px 18px; border-radius: 8px;
   background: rgba(255,255,255,.12); color: #fff; font-weight: 600; font-size: 16px;
@@ -1310,6 +1311,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function phase(t) { return t > T_FIN ? 'termine' : t >= T_PUBLIC ? 'public' : 'avant'; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   var current = null;
+  var currentMoment;
   function tick() {
     var t = now(), ph = phase(t);
     if (ph !== current) {
@@ -1317,11 +1319,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       root.classList.add('phase-' + ph);
       current = ph;
     }
+    /* Temps forts (Derniers jours, Dernier jour) : pastille, bandeau et titre final */
+    var mo = null;
+    (C.moments || []).forEach(function (m) { if (t >= Date.parse(m.debut)) mo = m; });
+    if (mo !== currentMoment) {
+      currentMoment = mo;
+      document.querySelectorAll('[data-t="hero.badgeSaison"]').forEach(function (n) { n.textContent = mo ? mo.badge : C.hero.badgeSaison; });
+      var bt = document.querySelector('.banner-titre'); if (bt) bt.textContent = mo ? mo.bandeau : C.bandeau.titre;
+      var ft = document.querySelector('[data-t="final.titre"]'); if (ft) ft.textContent = mo ? mo.finalTitre : C.final.titre;
+      root.classList.toggle('moment-fin', !!mo);
+    }
     if (ph !== 'termine') {   // compte à rebours affiché dès la prévente (phase « avant »)
       var s = Math.max(0, Math.floor((T_FIN - t) / 1000) + 1);
       var v = { j: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
       document.querySelectorAll('[data-cd]').forEach(function (b) { b.textContent = pad(v[b.getAttribute('data-cd')]); });
-      bannerCd.textContent = v.j + '\u00a0j ' + pad(v.h) + '\u00a0h ' + pad(v.m) + '\u00a0min ' + pad(v.s) + '\u00a0s';
+      bannerCd.textContent = (v.j ? v.j + '\u00a0j ' : '') + pad(v.h) + '\u00a0h ' + pad(v.m) + '\u00a0min ' + pad(v.s) + '\u00a0s';
     }
   }
   tick();
