@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=11"></script>
+<script src="config.js?v=13"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -245,7 +245,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background-position: 50% 20% !important;
   }
 }
-@media (max-width: 600px) {
+/* Desktop : la photo démarre tout en haut, derrière le header transparent (plus de bande sombre au-dessus) */
+@media (min-width: 901px) {
+  :root[data-theme="rentree"].has-hero-img .hero-bg { top: 0; -webkit-mask-image: none; mask-image: none; }
+  /* Voile plus léger : juste assez sombre sous le texte, la pièce reste visible */
+  :root[data-theme="rentree"].has-hero-img .hero::before {
+    background:
+      linear-gradient(to right, rgba(8,18,30,.74) 0%, rgba(8,18,30,.56) 30%, rgba(8,18,30,.16) 56%, transparent 72%),
+      linear-gradient(to top, rgba(8,18,30,.45) 0%, transparent 40%);
+  }
+}
+@media (max-width: 760px) {
   /* La photo remonte derrière le header (transparent) : la tête passe sous le logo */
   :root[data-theme="rentree"].has-hero-img .hero-bg {
     top: var(--banner-h); height: 384px;
@@ -1333,7 +1343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var bannerCd = document.querySelector('[data-cd-banner]');
 
   /* ---------- Phase + compte à rebours ---------- */
-  var CD_UNITS = [['j', 'jours'], ['h', 'heures'], ['m', 'min'], ['s', 'sec']];
+  var CD_UNITS = [['j', 'jours'], ['h', 'heures'], ['m', 'min']];   // sans les secondes
   document.querySelectorAll('[data-countdown]').forEach(function (n) {
     n.innerHTML = '<span class="countdown-label">' + txt(C.compteRebours) + '</span><div class="countdown-units">' +
       CD_UNITS.map(function (u) { return '<div class="cd-unit"><b data-cd="' + u[0] + '">00</b><span>' + u[1] + '</span></div>'; }).join('') + '</div>';
@@ -1363,7 +1373,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var s = Math.max(0, Math.floor((T_FIN - t) / 1000) + 1);
       var v = { j: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
       document.querySelectorAll('[data-cd]').forEach(function (b) { b.textContent = pad(v[b.getAttribute('data-cd')]); });
-      bannerCd.textContent = (v.j ? v.j + '\u00a0j ' : '') + pad(v.h) + '\u00a0h ' + pad(v.m) + '\u00a0min ' + pad(v.s) + '\u00a0s';
+      bannerCd.textContent = (v.j ? v.j + '\u00a0j ' : '') + pad(v.h) + '\u00a0h ' + pad(v.m) + '\u00a0min';
     }
   }
   tick();
