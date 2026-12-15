@@ -1,9 +1,9 @@
 name: Bascule Offre Résolutions 2027
 
-# Ouverture : lundi 21.12.2026 à 9h45 (Paris)
+# Ouverture : lundi 21.12.2026 à 10h00 (Paris)
 #   - retire le mot de passe de /resolution2027/ (bloc « Accès protégé » de resolution2027/.htaccess)
 #   - / redirige vers /resolution2027/ (offre en cours)
-#   cron 08:45 UTC le 21.12 = 09:45 CET. Latence GitHub Actions : 5 à 15 min, d'où 9h45 pour être prêt à 10h.
+#   cron 09:00 UTC le 21.12 = 10:00 CET (même heure que la publication des produits). Latence GitHub Actions : 5 à 15 min.
 # Fermeture : après la fin de l'offre (lundi 01.02.2027 23h59)
 #   - / revient à la page « aucune offre en cours »
 #   - /resolution2027 rejoint la liste des offres closes (redirigée vers /)
@@ -13,7 +13,7 @@ name: Bascule Offre Résolutions 2027
 
 on:
   schedule:
-    - cron: '45 8 21 12 *'
+    - cron: '0 9 21 12 *'
     - cron: '0 23 1 2 *'
   workflow_dispatch:
     inputs:
@@ -40,7 +40,7 @@ jobs:
         run: |
           Y=$(date -u +%Y)
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then A="${{ inputs.action }}";
-          elif [ "${{ github.event.schedule }}" = "45 8 21 12 *" ]; then
+          elif [ "${{ github.event.schedule }}" = "0 9 21 12 *" ]; then
             [ "$Y" = "2026" ] && A=ouverture || A=rien;
           else
             [ "$Y" = "2027" ] && A=fermeture || A=rien;
