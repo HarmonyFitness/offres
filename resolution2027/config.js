@@ -207,7 +207,9 @@ window.OFFRE = {
   clubsSection: {
     titre: 'Les clubs Harmony',
     legendeEssential: 'Inclus dans les deux formules',
-    legendePremium: 'Uniquement avec le Premium, espaces aquatiques inclus'
+    legendePremium: 'Uniquement avec le Premium, espaces aquatiques inclus',
+    tagGym: 'Gym',
+    legendeGym: 'Accès inclus dans les deux formules, mais pas comme club de référence'
   },
 
   faqTitre: 'Questions fréquentes',
@@ -218,6 +220,8 @@ window.OFFRE = {
       r: 'Essential : 12 mois dans 7 clubs, avec le fitness, les cours collectifs et les espaces wellness. Premium : 12 mois dans les 10 clubs, avec en plus les espaces aquatiques et le linge.' },
     { q: 'Puis-je prendre le Premium si mon club n\'est pas un club Premium ?',
       r: 'Oui, bien sûr. Le Premium vous ouvre les 10 clubs Harmony, votre club actuel compris. L\'occasion de découvrir d\'autres clubs, leurs espaces aquatiques et encore plus de cours collectifs.' },
+    { q: 'Puis-je choisir le Gym des Pâquis comme club de référence ?',
+      r: 'Non. Le Gym by Harmony des Pâquis est inclus dans les deux formules, vous pouvez vous y entraîner quand vous voulez. Mais au moment de l\'achat, votre club de référence se choisit parmi les clubs Essential ou Premium.' },
     { q: 'Quand démarre mon abonnement ?',
       r: 'Quand vous le souhaitez : vous choisissez votre date de début, entre le jour de votre achat et le 28 février 2027.' },
     { q: 'Comment fonctionne HeyLight ?',

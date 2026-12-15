@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=22"></script>
+<script src="config.js?v=23"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -407,6 +407,7 @@ h1, h2, h3, h4 {
   background: var(--brand-100); color: var(--brand-ink);
 }
 .tag.premium { background: var(--brand); color: #fff; }
+.tag.gym { background: transparent; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* =========================================================
    BANDEAU (à partir de l'ouverture au grand public)
@@ -1321,13 +1322,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '<ul class="clubs-legend">' +
         '<li>' + tag(false) + txt(C.clubsSection.legendeEssential) + '</li>' +
         '<li>' + tag(true) + txt(C.clubsSection.legendePremium) + '</li>' +
+        (C.clubsSection.legendeGym ? '<li><span class="tag gym">' + txt(C.clubsSection.tagGym) + '</span>' + txt(C.clubsSection.legendeGym) + '</li>' : '') +
       '</ul>' +
       groups.map(function (g) {
         return '<div class="canton"><h3>Canton de ' + esc(g.canton) + '</h3><ol class="club-rows">' +
           g.clubs.map(function (c) {
             return '<li class="club-row' + (c.premium ? ' premium' : '') + '" data-club="' + c.num + '">' +
               '<span class="club-num" aria-hidden="true">' + c.num + '</span>' +
-              '<span>' + txt(c.nom) + '</span>' + tag(c.premium) + '</li>';
+              '<span>' + txt(c.nom) + '</span>' +
+              (c.categorie === 'gym' && C.clubsSection.tagGym ? '<span class="tag gym">' + txt(C.clubsSection.tagGym) + '</span>' : tag(c.premium)) + '</li>';
           }).join('') + '</ol></div>';
       }).join('');
 
