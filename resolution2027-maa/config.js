@@ -50,7 +50,7 @@ window.OFFRE = {
   },
 
   liens: {
-    conditions:      'https://souscription.harmony.ch/maa-termes-et-conditions/',   // CGV MAA (nouvel onglet) · [ancre de la partie Résolutions 2027 à ajouter]
+    conditions:      'https://souscription.harmony.ch/maa-termes-et-conditions/#offre-resolutions-2027-maa',   // CGV MAA, annexe de l'offre (nouvel onglet)
     mentionsLegales: 'https://www.maa-academy.ch/mention-legal',
     confidentialite: 'https://www.harmony.ch/politique-de-confidentialite'
   },
