@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" />
 
-<script src="config.js?v=9"></script>
+<script src="config.js?v=11"></script>
 <script>
   // Thème + phase posés avant le premier rendu (pas de flash de contenu).
   // ?now=2026-11-25T10:00:00%2B01:00 permet de prévisualiser une autre date.
@@ -189,6 +189,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   text-box: trim-both cap alphabetic;   /* rognage sur la hauteur des capitales : texte centré dans le bloc */
 }
 :root[data-theme="rentree"] .banner-cd { color: #fff; }
+/* -250 CHF : un cran plus petit, pour laisser respirer le hero */
+:root[data-theme="rentree"] .hero h1 .h1-price { font-size: clamp(56px, 6.9vw, 98px); }
 /* Ligne de prix : ce que l'on paie vraiment, lisible sans l'encart (mobile) */
 .hero-price-line {
   margin: 20px 0 0; color: #fff; font-weight: 600;
@@ -243,6 +245,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background-position: 50% 20% !important;
   }
 }
+@media (max-width: 600px) {
+  /* La photo remonte derrière le header (transparent) : la tête passe sous le logo */
+  :root[data-theme="rentree"].has-hero-img .hero-bg {
+    top: var(--banner-h); height: 384px;
+    background-position: 50% 0% !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 66%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 66%, transparent 100%);
+  }
+}
 
 
 /* Rythme vertical du hero : groupes serrés (offre / prix / action), séparations franches entre eux */
@@ -255,6 +266,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 :root[data-theme="rentree"] .hero-trust { margin-top: 14px; }
 :root[data-theme="rentree"] .hero-price-line, :root[data-theme="rentree"] .hero-trust, :root[data-theme="rentree"] .hero h1 .h1-after { text-wrap: balance; }
 @media (max-width: 600px) {
+  /* Mobile : hero allégé, une ligne pour « Sur votre abonnement annuel » */
+  :root[data-theme="rentree"] .hero h1 .h1-after { white-space: nowrap; font-size: min(5.1vw, 23px); margin-top: 12px; }
+  :root[data-theme="rentree"] .hero .hero-sub,
+  :root[data-theme="rentree"] .hero-trust { display: none; }
   :root[data-theme="rentree"] .hero-price-line { margin-top: 24px; }
   :root[data-theme="rentree"] .hero-cta { margin-top: 28px; }
 }
@@ -266,6 +281,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   margin: 30px 0 0; display: inline-block; padding: 12px 18px; border-radius: 8px;
   background: rgba(255,255,255,.12); color: #fff; font-weight: 600; font-size: 16px;
 }
+
+
+/* Header : logo blanc sur verre sombre très transparent, la photo reste visible derrière.
+   Plus dense une fois le hero passé (desktop), pour rester lisible sur les sections claires. */
+:root[data-theme="rentree"] .topbar {
+  background: linear-gradient(135deg, rgba(11,33,49,.34) 0%, rgba(11,33,49,.18) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+          backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 10px 28px -14px rgba(0,0,0,.5);
+  transition: width .45s cubic-bezier(0.16, 1, 0.3, 1), transform .35s cubic-bezier(0.16, 1, 0.3, 1), opacity .25s, background .3s;
+}
+:root[data-theme="rentree"].hors-hero .topbar { background: rgba(11,33,49,.86); }
+:root[data-theme="rentree"] .btn-topbar { background: #fff; border-color: #fff; color: var(--brand-ink); }
+:root[data-theme="rentree"] .btn-topbar:hover { background: var(--brand-50); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(100px + var(--banner-h)); }
@@ -931,7 +961,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="topbar">
   <div class="topbar-inner">
     <a href="#top" aria-label="Harmony Fitness, retour en haut">
-      <img class="logo-img" src="https://souscription.harmony.ch/wp-content/uploads/logo-harmony.png" alt="Harmony Fitness" />
+      <img class="logo-img" src="https://souscription.harmony.ch/wp-content/uploads/logo-harmony-white.png" alt="Harmony Fitness" />
     </a>
     <a class="btn-topbar hide-termine" href="#formules" data-t="topbarCta"></a>
   </div>
